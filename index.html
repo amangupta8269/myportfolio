@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aman Gupta — Server Administrator &amp; Cloud Infrastructure Engineer</title>
+  <meta name="description" content="Technical portfolio of Aman Gupta, Linux & Windows Server Administrator, Cloud Infrastructure, and Aspiring DevOps Engineer based in Jaipur, Rajasthan, India." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0b0f17',
+            surface: '#111827',
+            surfaceHover: '#161f33',
+            borderDark: '#1f2937',
+            emeraldAccent: '#10b981',
+            cyanAccent: '#06b6d4',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Base & Animated Background Grid */
+    body {
+      background-color: #0b0f17;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(31, 41, 55, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 41, 55, 0.35) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, #000 70%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, #000 70%, transparent 100%);
+    }
+
+    /* Subtle pulse for status badge */
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 8px rgba(16, 185, 129, 0.8); }
+      50% { opacity: 0.5; box-shadow: 0 0 2px rgba(16, 185, 129, 0.2); }
+    }
+    .status-dot {
+      animation: statusPulse 2.2s infinite ease-in-out;
+    }
+
+    /* Blinking terminal cursor */
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .terminal-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 1.1em;
+      background-color: #10b981;
+      vertical-align: text-bottom;
+      margin-left: 2px;
+      animation: cursorBlink 1s infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2937;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #374151;
+    }
+
+    /* Modal Backdrop Transition */
+    .modal-overlay {
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+    .modal-panel {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200 relative">
+
+  <!-- Animated Ambient Background Glow & Grid -->
+  <div class="fixed inset-0 -z-10 pointer-events-none">
+    <div class="absolute inset-0 bg-grid"></div>
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-gradient-to-b from-emerald-500/10 via-cyan-500/5 to-transparent blur-3xl rounded-full"></div>
+  </div>
+
+  <!-- ==========================================
+       1. STICKY NAVIGATION BAR
+       ========================================== -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#0b0f17]/80 border-b border-gray-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand / Terminal Logo -->
+      <a href="#top" class="font-mono text-base sm:text-lg font-semibold tracking-tight text-white flex items-center gap-1.5 hover:text-emerald-400 transition-colors">
+        <span class="text-emerald-400">~/</span>aman-gupta
+        <span class="hidden sm:inline-block w-2 h-4 bg-emerald-400/80 ml-0.5 rounded-[1px]"></span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#about" class="hover:text-emerald-400 transition-colors">About</a>
+        <a href="#skills" class="hover:text-emerald-400 transition-colors">Skills</a>
+        <a href="#projects" class="hover:text-emerald-400 transition-colors">Projects</a>
+        <a href="#experience" class="hover:text-emerald-400 transition-colors">Experience</a>
+        <a href="#contact" class="hover:text-emerald-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2.5">
+        <button id="copySummaryBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-medium rounded-lg border border-gray-700 bg-gray-900/70 text-slate-200 hover:border-emerald-500/60 hover:text-emerald-300 transition-all">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+          Copy Bio
+        </button>
+        <a href="#contact" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/15">
+          Contact
+        </a>
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-gray-800 bg-gray-900 text-slate-300 hover:text-white">
+          <svg id="menuOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          <svg id="menuCloseIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-gray-800 bg-[#0b0f17]/95 px-4 pt-3 pb-4 space-y-2">
+      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-gray-800 hover:text-emerald-400">About</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-gray-800 hover:text-emerald-400">Skills</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-gray-800 hover:text-emerald-400">Projects</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-gray-800 hover:text-emerald-400">Experience</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-gray-800 hover:text-emerald-400">Contact</a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- ==========================================
+         2. HERO SECTION
+         ========================================== -->
+    <section class="pt-14 pb-16 sm:pt-20 sm:pb-24 grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <!-- Left Column: Intro Copy -->
+      <div class="lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-xs font-mono">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 status-dot"></span>
+          Available for DevOps &amp; Cloud Infrastructure Roles
+        </div>
+
+        <div class="space-y-2">
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+            Aman Gupta
+          </h1>
+          <p class="text-base sm:text-lg font-mono text-cyan-400 leading-relaxed">
+            Linux &amp; Windows Server Administrator · Cloud Infrastructure · Aspiring DevOps Engineer
+          </p>
+        </div>
+
+        <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-xl">
+          Managing production Linux &amp; Windows VPS, dedicated servers, virtualization clusters, and enterprise email/backup platforms at <span class="text-slate-200 font-medium">Hapih Host</span>. Focused on high availability, automation, and transitioning full-time into Azure &amp; DevOps engineering.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+          <a href="#projects" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-500 text-slate-950 font-semibold text-sm hover:bg-emerald-400 transition-all shadow-lg shadow-emerald-500/20">
+            View Projects
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-gray-700 bg-surface text-slate-200 font-medium text-sm hover:border-cyan-500/60 hover:text-cyan-300 transition-all">
+            Get in Touch
+          </a>
+        </div>
+
+        <!-- Subtle Location Tag -->
+        <div class="flex items-center gap-2 text-xs font-mono text-slate-500 pt-2">
+          <svg class="w-4 h-4 text-emerald-500/80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          Jaipur, Rajasthan, India · IST (UTC+5:30)
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Terminal Window -->
+      <div class="lg:col-span-6">
+        <div class="rounded-2xl border border-gray-800 bg-[#0d1320] shadow-2xl shadow-black/60 overflow-hidden">
+          <!-- Terminal Top Bar -->
+          <div class="flex items-center justify-between px-4 py-3 bg-[#111827] border-b border-gray-800">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+            </div>
+            <span class="text-xs font-mono text-slate-400">aman@jaipur-node: ~</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">bash</span>
+          </div>
+
+          <!-- Command Tabs -->
+          <div class="flex flex-wrap gap-1.5 px-3 py-2 bg-[#0f1626] border-b border-gray-800/80 text-xs font-mono">
+            <button data-cmd="whoami" class="term-tab px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 transition-all">whoami</button>
+            <button data-cmd="stack" class="term-tab px-2.5 py-1 rounded-md text-slate-400 border border-transparent hover:text-slate-200 hover:bg-gray-800/60 transition-all">cat stack.yml</button>
+            <button data-cmd="status" class="term-tab px-2.5 py-1 rounded-md text-slate-400 border border-transparent hover:text-slate-200 hover:bg-gray-800/60 transition-all">systemctl status career</button>
+          </div>
+
+          <!-- Terminal Output Body -->
+          <div class="p-4 sm:p-5 font-mono text-xs sm:text-[13px] leading-relaxed min-h-[260px] flex flex-col justify-between">
+            <div>
+              <div class="text-slate-400 mb-3">
+                <span class="text-emerald-400">aman@prod</span>:<span class="text-cyan-400">~</span>$ <span id="typedCommand" class="text-white"></span><span class="terminal-cursor"></span>
+              </div>
+              <pre id="terminalOutput" class="whitespace-pre-wrap text-slate-300 font-mono text-xs sm:text-[13px] leading-relaxed"></pre>
+            </div>
+            <div class="pt-4 mt-4 border-t border-gray-800/60 flex items-center justify-between text-[11px] text-slate-500">
+              <span>Interactive Shell · Click tabs to run</span>
+              <span class="text-emerald-400/80">● uptime: 99.98%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         3. ABOUT & CORE METRICS
+         ========================================== -->
+    <section id="about" class="py-14 sm:py-20 border-t border-gray-800/70">
+      <div class="max-w-3xl mb-10">
+        <p class="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">// 01. About</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">Hands-on Infrastructure &amp; Reliability Engineering</h2>
+        <p class="text-slate-400 leading-relaxed text-sm sm:text-base">
+          With deep operational experience across Linux and Windows server environments, I specialize in keeping multi-panel hosting platforms, virtualization clusters, databases, and enterprise email systems fast, hardened, and resilient. From zero-trust Tailscale RDP lockdowns and Acronis disaster recovery migrations to GitHub Actions CI/CD pipelines, I focus on bridging traditional systems administration with modern Azure and DevOps practices.
+        </p>
+      </div>
+
+      <!-- 4 Metric Highlight Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-5 rounded-xl border border-gray-800 bg-surface hover:border-emerald-500/40 transition-colors group">
+          <div class="text-xs font-mono text-emerald-400 mb-2">MULTI-OS ADMIN</div>
+          <div class="text-xl font-bold text-white group-hover:text-emerald-300 transition-colors">Linux &amp; Windows</div>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Ubuntu, CentOS, RHEL, Windows Server, AD, PowerShell &amp; Bash CLI.</p>
+        </div>
+
+        <div class="p-5 rounded-xl border border-gray-800 bg-surface hover:border-cyan-500/40 transition-colors group">
+          <div class="text-xs font-mono text-cyan-400 mb-2">VIRTUALIZATION &amp; HA</div>
+          <div class="text-xl font-bold text-white group-hover:text-cyan-300 transition-colors">Proxmox &amp; Cloud</div>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Proxmox VE, PBS backups, AWS InnoDB clusters &amp; Acronis/Veeam DR.</p>
+        </div>
+
+        <div class="p-5 rounded-xl border border-gray-800 bg-surface hover:border-emerald-500/40 transition-colors group">
+          <div class="text-xs font-mono text-emerald-400 mb-2">AZURE DEVOPS TRACK</div>
+          <div class="text-xl font-bold text-white group-hover:text-emerald-300 transition-colors">AZ-104 / AZ-401</div>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Advancing from AZ-900 foundations into Azure admin &amp; CI/CD automation.</p>
+        </div>
+
+        <div class="p-5 rounded-xl border border-gray-800 bg-surface hover:border-cyan-500/40 transition-colors group">
+          <div class="text-xs font-mono text-cyan-400 mb-2">HOSTING &amp; SUPPORT OPS</div>
+          <div class="text-xl font-bold text-white group-hover:text-cyan-300 transition-colors">24×7 Prod</div>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">VPS, dedicated &amp; Forex servers, Plesk, cPanel, CWP &amp; Enhance.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         4. TECHNICAL SKILLS MATRIX
+         ========================================== -->
+    <section id="skills" class="py-14 sm:py-20 border-t border-gray-800/70">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">// 02. Tech Stack</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Technical Skills Matrix</h2>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div id="skillFilters" class="flex flex-wrap gap-2">
+          <button data-filter="all" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition-all">All</button>
+          <button data-filter="systems" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface text-slate-400 border border-gray-800 hover:text-white transition-all">Systems &amp; OS</button>
+          <button data-filter="hosting" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface text-slate-400 border border-gray-800 hover:text-white transition-all">Hosting &amp; Web</button>
+          <button data-filter="cloud" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface text-slate-400 border border-gray-800 hover:text-white transition-all">Cloud &amp; DevOps</button>
+          <button data-filter="backup" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface text-slate-400 border border-gray-800 hover:text-white transition-all">Backup &amp; DB</button>
+          <button data-filter="security" class="skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface text-slate-400 border border-gray-800 hover:text-white transition-all">Networking &amp; Security</button>
+        </div>
+      </div>
+
+      <!-- Skill Cards Grid -->
+      <div id="skillsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically via JS for clean filtering -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         5. FEATURED PROJECTS
+         ========================================== -->
+    <section id="projects" class="py-14 sm:py-20 border-t border-gray-800/70">
+      <div class="mb-10">
+        <p class="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">// 03. Architecture &amp; Implementations</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Featured Projects</h2>
+        <p class="text-slate-400 text-sm sm:text-base">Click <span class="text-cyan-400 font-mono text-xs">View Architecture</span> on any card for a step-by-step technical breakdown.</p>
+      </div>
+
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         6. EXPERIENCE TIMELINE
+         ========================================== -->
+    <section id="experience" class="py-14 sm:py-20 border-t border-gray-800/70">
+      <div class="mb-10">
+        <p class="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">// 04. Career Path</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Experience Timeline</h2>
+      </div>
+
+      <div class="relative border-l border-gray-800 ml-3 sm:ml-4 space-y-10 pl-7 sm:pl-10">
+        <!-- Role 1 -->
+        <div class="relative">
+          <span class="absolute -left-[35px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-emerald-400 ring-4 ring-[#0b0f17] shadow-lg shadow-emerald-500/40"></span>
+          <div class="p-6 rounded-xl border border-gray-800 bg-surface hover:border-emerald-500/40 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-lg font-bold text-white">Server Administrator &amp; Technical Support</h3>
+                <p class="text-sm font-mono text-emerald-400">Hapih Host <span class="text-slate-500">(hapihhost.in)</span></p>
+              </div>
+              <span class="inline-flex w-fit items-center px-2.5 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">Present</span>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed mb-4">
+              Managing production Linux &amp; Windows VPS, dedicated servers, and low-latency Forex servers. Administering enterprise mail platforms (Microsoft 365, Google Workspace, Zoho Mail) and overseeing disaster recovery backups with Acronis &amp; Veeam.
+            </p>
+            <div class="flex flex-wrap gap-2 text-[11px] font-mono text-slate-300">
+              <span class="px-2 py-0.5 rounded bg-gray-800/80 border border-gray-700/80">Proxmox VE</span>
+              <span class="px-2 py-0.5 rounded bg-gray-800/80 border border-gray-700/80">Windows Server</span>
+              <span class="px-2 py-0.5 rounded bg-gray-800/80 border border-gray-700/80">M365 / Workspace</span>
+              <span class="px-2 py-0.5 rounded bg-gray-800/80 border border-gray-700/80">Acronis &amp; Veeam</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role 2 -->
+        <div class="relative">
+          <span class="absolute -left-[35px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-cyan-400 ring-4 ring-[#0b0f17]"></span>
+          <div class="p-6 rounded-xl border border-gray-800 bg-surface hover:border-cyan-500/40 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-lg font-bold text-white">Linux System Administrator</h3>
+                <p class="text-sm font-mono text-cyan-400">Hostnetindia <span class="text-slate-500">(The Pinnacle Group Inc.)</span></p>
+              </div>
+              <span class="text-xs font-mono text-slate-500">Previous Role</span>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed mb-4">
+              Managed high-traffic LAMP/LEMP stacks, configured MySQL replication for fault tolerance, and tuned Nginx production web servers for stability, caching, and SSL/TLS security compliance.
+            </p>
+            <div class="flex flex-wrap gap-2 text-[11px] font-mono text-slate-300">
+              <span class="px-2 py-0.5 rounded bg-gray-800/80 border border-gray-700/80">LAMP / LEMP</span>
+              <span class="px-2 py-0.5 rounded bg-gray-800/80 border border-gray-700/80">MySQL Replication</span>
+              <span class="px-2 py-0.5 rounded bg-gray-800/80 border border-gray-700/80">Nginx</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role 3 -->
+        <div class="relative">
+          <span class="absolute -left-[35px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-500 ring-4 ring-[#0b0f17]"></span>
+          <div class="p-6 rounded-xl border border-gray-800 bg-surface hover:border-gray-600 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-lg font-bold text-white">Linux System Administrator</h3>
+                <p class="text-sm font-mono text-slate-300">CloudTechtiq Technologies Pvt. Ltd.</p>
+              </div>
+              <span class="text-xs font-mono text-slate-500">Previous Role</span>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed mb-4">
+              Administered multi-tenant hosting infrastructure, configured virtual hosts, automated SSL certificate provisioning, and resolved production server performance and DNS issues.
+            </p>
+            <div class="flex flex-wrap gap-2 text-[11px] font-mono text-slate-300">
+              <span class="px-2 py-0.5 rounded bg-gray-800/80 border border-gray-700/80">Virtual Hosts</span>
+              <span class="px-2 py-0.5 rounded bg-gray-800/80 border border-gray-700/80">SSL/TLS</span>
+              <span class="px-2 py-0.5 rounded bg-gray-800/80 border border-gray-700/80">Troubleshooting</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         7. CONTACT SECTION (NETLIFY FORMS READY)
+         ========================================== -->
+    <section id="contact" class="py-14 sm:py-20 border-t border-gray-800/70">
+      <div class="grid lg:grid-cols-12 gap-10">
+        <!-- Direct Links -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-widest text-emerald-400 mb-2">// 05. Contact</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Let's Connect</h2>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+              Open to Azure, Cloud Infrastructure, Systems Administration, and DevOps opportunities. Drop a message or reach out directly via any channel below.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <!-- EDITABLE: Replace aman@example.com with your real email address -->
+            <a href="mailto:aman@example.com" class="flex items-center gap-4 p-4 rounded-xl border border-gray-800 bg-surface hover:border-emerald-500/50 transition-all group">
+              <div class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+              </div>
+              <div>
+                <div class="text-xs font-mono text-slate-500">Email</div>
+                <div class="text-sm font-medium text-white group-hover:text-emerald-300 transition-colors">aman@example.com</div>
+              </div>
+            </a>
+
+            <!-- EDITABLE: Replace LinkedIn URL -->
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-xl border border-gray-800 bg-surface hover:border-cyan-500/50 transition-all group">
+              <div class="p-2.5 rounded-lg bg-cyan-500/10 text-cyan-400">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              </div>
+              <div>
+                <div class="text-xs font-mono text-slate-500">LinkedIn</div>
+                <div class="text-sm font-medium text-white group-hover:text-cyan-300 transition-colors">linkedin.com/in/aman-gupta</div>
+              </div>
+            </a>
+
+            <!-- EDITABLE: Replace GitHub URL -->
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-xl border border-gray-800 bg-surface hover:border-slate-500/60 transition-all group">
+              <div class="p-2.5 rounded-lg bg-slate-500/15 text-slate-300">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              </div>
+              <div>
+                <div class="text-xs font-mono text-slate-500">GitHub</div>
+                <div class="text-sm font-medium text-white group-hover:text-emerald-300 transition-colors">github.com/aman-gupta</div>
+              </div>
+            </a>
+
+            <div class="flex items-center gap-4 p-4 rounded-xl border border-gray-800 bg-surface">
+              <div class="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+              </div>
+              <div>
+                <div class="text-xs font-mono text-slate-500">Location</div>
+                <div class="text-sm font-medium text-white">Jaipur, Rajasthan, India</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Netlify Contact Form -->
+        <div class="lg:col-span-7">
+          <div class="p-6 sm:p-8 rounded-2xl border border-gray-800 bg-surface">
+            <h3 class="text-lg font-bold text-white mb-1">Send a Message</h3>
+            <p class="text-xs font-mono text-slate-500 mb-6">Powered by Netlify Forms — ready out of the box.</p>
+
+            <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-4">
+              <!-- Hidden inputs required for Netlify Forms -->
+              <input type="hidden" name="form-name" value="contact" />
+              <p class="hidden">
+                <label>Don’t fill this out if you're human: <input name="bot-field" /></label>
+              </p>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="name" class="block text-xs font-mono text-slate-300 mb-1.5">Name</label>
+                  <input id="name" name="name" type="text" required placeholder="Your name"
+                    class="w-full px-3.5 py-2.5 rounded-lg bg-[#0b0f17] border border-gray-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors" />
+                </div>
+                <div>
+                  <label for="email" class="block text-xs font-mono text-slate-300 mb-1.5">Email</label>
+                  <input id="email" name="email" type="email" required placeholder="you@company.com"
+                    class="w-full px-3.5 py-2.5 rounded-lg bg-[#0b0f17] border border-gray-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label for="subject" class="block text-xs font-mono text-slate-300 mb-1.5">Subject</label>
+                <input id="subject" name="subject" type="text" placeholder="DevOps Role / Infrastructure Consulting"
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-[#0b0f17] border border-gray-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors" />
+              </div>
+
+              <div>
+                <label for="message" class="block text-xs font-mono text-slate-300 mb-1.5">Message</label>
+                <textarea id="message" name="message" rows="4" required placeholder="Tell me about the role, project, or infrastructure challenge..."
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-[#0b0f17] border border-gray-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors resize-y"></textarea>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-emerald-500 text-slate-950 font-semibold text-sm hover:bg-emerald-400 transition-all shadow-lg shadow-emerald-500/20">
+                Send Message
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       8. FOOTER
+       ========================================== -->
+  <footer class="border-t border-gray-800/80 bg-[#0b0f17]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+      <p>© 2026 Aman Gupta · Built for Netlify</p>
+      <a href="#top" class="inline-flex items-center gap-1.5 text-slate-400 hover:text-emerald-400 transition-colors">
+        Back to top
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       ARCHITECTURE MODAL POPUP
+       ========================================== -->
+  <div id="archModal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm opacity-0 invisible" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel w-full max-w-2xl rounded-2xl border border-gray-700 bg-[#0f1626] shadow-2xl overflow-hidden scale-95 opacity-0">
+      <div class="flex items-start justify-between gap-4 px-6 py-4 border-b border-gray-800 bg-[#111827]">
+        <div>
+          <span id="modalCategory" class="text-[11px] font-mono uppercase tracking-wider text-emerald-400"></span>
+          <h3 id="modalTitle" class="text-lg sm:text-xl font-bold text-white mt-0.5"></h3>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="Close modal" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-gray-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="p-6 max-h-[75vh] overflow-y-auto space-y-5">
+        <p id="modalSummary" class="text-sm text-slate-300 leading-relaxed"></p>
+
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-cyan-400 mb-3">Step-by-Step Architecture</h4>
+          <ol id="modalSteps" class="space-y-2.5 text-sm text-slate-300"></ol>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Technologies Used</h4>
+          <div id="modalTags" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-gray-800 bg-[#111827] flex justify-end">
+        <button id="closeModalFooterBtn" type="button" class="px-4 py-1.5 rounded-lg text-xs font-mono bg-gray-800 text-slate-200 hover:bg-gray-700 border border-gray-700 transition-colors">
+          Close [Esc]
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (for Copy Bio) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg border border-emerald-500/40 bg-[#111827] text-emerald-300 text-xs font-mono shadow-xl transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+    ✓ Bio summary copied to clipboard
+  </div>
+
+  <!-- ==========================================
+       VANILLA JAVASCRIPT
+       ========================================== -->
+  <script>
+    // 1. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuOpenIcon = document.getElementById('menuOpenIcon');
+    const menuCloseIcon = document.getElementById('menuCloseIcon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuOpenIcon.classList.toggle('hidden', !isHidden);
+      menuCloseIcon.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuOpenIcon.classList.remove('hidden');
+        menuCloseIcon.classList.add('hidden');
+      });
+    });
+
+    // 2. Copy Bio Summary (using execCommand for iFrame compatibility)
+    const copySummaryBtn = document.getElementById('copySummaryBtn');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('translate-y-16', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-16', 'opacity-0');
+      }, 2400);
+    }
+
+    copySummaryBtn.addEventListener('click', () => {
+      const text = "Aman Gupta — Linux & Windows Server Administrator | Cloud Infrastructure | Aspiring DevOps Engineer (Jaipur, India). Managing production VPS, dedicated servers, Proxmox VE, MySQL InnoDB Clusters, Acronis/Veeam backups, and Azure DevOps automation.";
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('✓ Bio summary copied to clipboard');
+      } catch (err) {
+        showToast('Could not copy automatically');
+      }
+      document.body.removeChild(temp);
+    });
+
+    // 3. Interactive Terminal Window
+    const terminalCommands = {
+      whoami: {
+        cmd: 'whoami --verbose',
+        output: `name     : Aman Gupta
+role     : Server Admin & Cloud Infrastructure Engineer
+location : Jaipur, Rajasthan, India
+company  : Hapih Host (hapihhost.in)
+focus    : High Availability · Hardening · Azure & DevOps`
+      },
+      stack: {
+        cmd: 'cat stack.yml',
+        output: `systems:   [Ubuntu, CentOS, RHEL, Windows Server, AD]
+virt:      [Proxmox VE, PBS, AWS, Microsoft Azure]
+web_db:    [Nginx, Apache, MySQL InnoDB, MSSQL, Redis]
+automation:[GitHub Actions, Bash, PowerShell, rsync/SSH]
+security:  [Tailscale VPN, UFW/iptables, Defender FW, TLS]`
+      },
+      status: {
+        cmd: 'systemctl status career.service',
+        output: `● career.service - Cloud & DevOps Transition
+   Loaded: loaded (/etc/systemd/system/career.service)
+   Active: active (running) · 24x7 Prod Operations
+   Certs : AZ-900 Track -> AZ-104 -> AZ-401 DevOps
+   Status: Open for DevOps & Cloud Infrastructure roles`
+      }
+    };
+
+    const typedCommandEl = document.getElementById('typedCommand');
+    const terminalOutputEl = document.getElementById('terminalOutput');
+    const termTabs = document.querySelectorAll('.term-tab');
+    let typingTimer = null;
+
+    function runTerminalCommand(key) {
+      const data = terminalCommands[key];
+      if (!data) return;
+
+      // Update active tab styling
+      termTabs.forEach(tab => {
+        if (tab.dataset.cmd === key) {
+          tab.className = 'term-tab px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 transition-all';
+        } else {
+          tab.className = 'term-tab px-2.5 py-1 rounded-md text-slate-400 border border-transparent hover:text-slate-200 hover:bg-gray-800/60 transition-all';
+        }
+      });
+
+      clearInterval(typingTimer);
+      typedCommandEl.textContent = '';
+      terminalOutputEl.textContent = '';
+
+      let i = 0;
+      typingTimer = setInterval(() => {
+        typedCommandEl.textContent += data.cmd.charAt(i);
+        i++;
+        if (i >= data.cmd.length) {
+          clearInterval(typingTimer);
+          setTimeout(() => {
+            terminalOutputEl.textContent = data.output;
+          }, 120);
+        }
+      }, 28);
+    }
+
+    termTabs.forEach(tab => {
+      tab.addEventListener('click', () => runTerminalCommand(tab.dataset.cmd));
+    });
+
+    // Run default command on load
+    runTerminalCommand('whoami');
+
+    // 4. Technical Skills Matrix Data & Filter Logic
+    const skillCategories = [
+      {
+        category: 'systems',
+        title: 'Systems & OS',
+        accent: 'emerald',
+        items: ['Linux (Ubuntu / CentOS / RHEL)', 'Windows Server', 'Active Directory', 'PowerShell', 'Bash CLI (ss, grep, sed, awk, pgrep)']
+      },
+      {
+        category: 'hosting',
+        title: 'Virtualization & Hosting',
+        accent: 'cyan',
+        items: ['Proxmox VE', 'Proxmox Backup Server (PBS)', 'Plesk', 'cPanel / WHM', 'Control Web Panel (CWP)', 'Enhance Control Panel']
+      },
+      {
+        category: 'backup',
+        title: 'Web & Databases',
+        accent: 'emerald',
+        items: ['Nginx', 'Apache', 'PHP-FPM', 'MySQL InnoDB Cluster', 'Microsoft SQL Server (2022 Web / 2025 Express)', 'PostgreSQL', 'Redis']
+      },
+      {
+        category: 'cloud',
+        title: 'Cloud & DevOps',
+        accent: 'cyan',
+        items: ['Microsoft Azure (AZ-900 / AZ-104 / AZ-401 path)', 'AWS', 'GitHub Actions CI/CD', 'rsync / SSH Deployments', 'Power Automate']
+      },
+      {
+        category: 'backup',
+        title: 'Backup & Email',
+        accent: 'emerald',
+        items: ['Acronis', 'Veeam Backup & Replication', 'Veeam ONE', 'Microsoft 365', 'Google Workspace', 'Zoho Mail', 'SMTP / IMAP / POP']
+      },
+      {
+        category: 'security',
+        title: 'Security & Networking',
+        accent: 'cyan',
+        items: ['Tailscale VPN', 'Windows Defender Firewall', 'iptables / UFW', 'SSL/TLS Termination', 'DNS Management', 'CVE Vulnerability Monitoring']
+      }
+    ];
+
+    const skillsGrid = document.getElementById('skillsGrid');
+    const skillFilterBtns = document.querySelectorAll('.skill-filter-btn');
+
+    function renderSkills(filter = 'all') {
+      const filtered = filter === 'all'
+        ? skillCategories
+        : skillCategories.filter(s => s.category === filter || (filter === 'hosting' && s.title === 'Web & Databases'));
+
+      skillsGrid.innerHTML = filtered.map(group => {
+        const badgeColor = group.accent === 'emerald'
+          ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
+          : 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20';
+
+        return `
+          <div class="p-5 rounded-xl border border-gray-800 bg-surface hover:border-gray-600 transition-all">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-bold text-white">${group.title}</h3>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded border ${badgeColor}">${group.items.length} skills</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${group.items.map(item => `
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-[#0b0f17] border border-gray-800 text-slate-300">
+                  ${item}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    skillFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        skillFilterBtns.forEach(b => {
+          b.className = 'skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface text-slate-400 border border-gray-800 hover:text-white transition-all';
+        });
+        btn.className = 'skill-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition-all';
+        renderSkills(btn.dataset.filter);
+      });
+    });
+
+    renderSkills('all');
+
+    // 5. Featured Projects & Architecture Modal Data
+    const projects = [
+      {
+        title: 'Multi-Primary MySQL InnoDB Cluster on AWS',
+        category: 'High Availability · Database',
+        description: 'High-availability MySQL Group Replication setup using MySQL Router and MySQL Shell on Ubuntu 22.04 instances with architectural documentation.',
+        tags: ['AWS', 'MySQL InnoDB', 'Group Replication', 'Ubuntu 22.04'],
+        steps: [
+          'Provisioned Ubuntu 22.04 EC2 instances across private subnets with strict Security Group rules for MySQL (3306) and Group Replication (33061).',
+          'Bootstrapped MySQL InnoDB Cluster via MySQL Shell (`dba.createCluster`) in multi-primary mode for automatic failover.',
+          'Added secondary nodes using InnoDB Clone plugin for fast, consistent state synchronization.',
+          'Deployed MySQL Router to provide transparent read/write traffic splitting for application clients.'
+        ]
+      },
+      {
+        title: 'Automated GitHub Actions CI/CD Pipeline',
+        category: 'DevOps · Automation',
+        description: 'Zero-downtime static site deployment workflow using easingthemes/ssh-deploy and rsync over custom SSH port 22456.',
+        tags: ['GitHub Actions', 'CI/CD', 'rsync', 'SSH 22456'],
+        steps: [
+          'Configured GitHub repository secrets for SSH private key, remote host IP, username, and custom port 22456.',
+          'Authored a `.github/workflows/deploy.yml` triggered on pushes to the `main` branch.',
+          'Integrated `easingthemes/ssh-deploy` utilizing `rsync` flags (`-avz --delete`) to sync only changed artifacts safely.',
+          'Verified post-deployment file permissions and web server response for zero-downtime releases.'
+        ]
+      },
+      {
+        title: 'Zero-Trust Windows VPS Hardening with Tailscale',
+        category: 'Security · Networking',
+        description: 'Locked down administrative RDP access using Tailscale VPN (100.64.0.0/10) and PowerShell-automated Windows Defender Firewall rules.',
+        tags: ['Tailscale VPN', 'Windows Server', 'PowerShell', 'Defender FW'],
+        steps: [
+          'Deployed Tailscale client on Windows VPS and administrator endpoints to establish an encrypted WireGuard mesh.',
+          'Authored a PowerShell script to restrict inbound TCP/UDP 3389 (RDP) exclusively to the Tailscale CGNAT range (`100.64.0.0/10`).',
+          'Disabled public-facing RDP exposure and verified zero open administrative ports via external scan.',
+          'Documented emergency console rollback procedures via hypervisor VNC.'
+        ]
+      },
+      {
+        title: 'Proxmox Windows AD Migration & Recovery',
+        category: 'Virtualization · DR',
+        description: 'End-to-end Active Directory Domain Controller migration onto a Proxmox Windows VPS (6 vCPU, 18 GB RAM, 200 GB NVMe SSD) using Acronis full-machine backup/restore workflows.',
+        tags: ['Proxmox VE', 'Active Directory', 'Acronis', 'NVMe'],
+        steps: [
+          'Captured a consistent full-machine image of the source Windows Domain Controller using Acronis Backup.',
+          'Provisioned a target Proxmox KVM guest (6 vCPU, 18 GB RAM, 200 GB NVMe SSD) with VirtIO drivers loaded.',
+          'Restored the Acronis backup into the Proxmox VM and resolved driver/network interface bindings.',
+          'Validated AD replication, DNS resolution, FSMO roles, and client authentication post-cutover.'
+        ]
+      },
+      {
+        title: 'Nginx SSL Termination & Reverse Proxy Architecture',
+        category: 'Web Infrastructure',
+        description: 'Production TLS termination guide and reverse-proxy configuration for multi-tenant web workloads, published as a technical walkthrough on LinkedIn.',
+        tags: ['Nginx', 'SSL/TLS', 'Reverse Proxy', 'Security Headers'],
+        steps: [
+          'Configured Nginx server blocks with HTTP-to-HTTPS 301 redirection and modern TLSv1.2/1.3 cipher suites.',
+          'Implemented upstream proxy headers (`X-Real-IP`, `X-Forwarded-For`, `X-Forwarded-Proto`) for accurate backend logging.',
+          'Added HTTP security headers (HSTS, X-Frame-Options, X-Content-Type-Options) to harden client delivery.',
+          'Documented and shared the complete architecture guide publicly for the sysadmin community.'
+        ]
+      },
+      {
+        title: 'Enterprise Office LTSC & Power Automate Rollout',
+        category: 'Workplace Automation',
+        description: 'Automated deployment of Microsoft Office LTSC across 30 workstations via Office Deployment Tool (ODT) plus scheduled cloud flows for daily reporting.',
+        tags: ['Office LTSC', 'ODT', 'Power Automate', 'Microsoft 365'],
+        steps: [
+          'Created a standardized `configuration.xml` using the Office Deployment Tool (ODT) specifying apps, channel, and volume licensing.',
+          'Executed silent unattended rollouts across 30 endpoints to eliminate manual installation drift.',
+          'Built scheduled Microsoft Power Automate cloud flows to aggregate and dispatch daily operational reports.',
+          'Reduced repetitive IT onboarding and manual reporting overhead across the team.'
+        ]
+      }
+    ];
+
+    const projectsGrid = document.getElementById('projectsGrid');
+    const archModal = document.getElementById('archModal');
+    const modalPanel = archModal.querySelector('.modal-panel');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSummary = document.getElementById('modalSummary');
+    const modalSteps = document.getElementById('modalSteps');
+    const modalTags = document.getElementById('modalTags');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const closeModalFooterBtn = document.getElementById('closeModalFooterBtn');
+
+    projectsGrid.innerHTML = projects.map((proj, idx) => `
+      <article class="flex flex-col justify-between p-6 rounded-xl border border-gray-800 bg-surface hover:border-emerald-500/40 transition-all group">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+              ${proj.category}
+            </span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-emerald-300 transition-colors mb-2 leading-snug">
+            ${proj.title}
+          </h3>
+          <p class="text-sm text-slate-400 leading-relaxed mb-4">
+            ${proj.description}
+          </p>
+        </div>
+        <div class="space-y-4">
+          <div class="flex flex-wrap gap-1.5">
+            ${proj.tags.map(tag => `
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-[#0b0f17] border border-gray-800 text-slate-300">${tag}</span>
+            `).join('')}
+          </div>
+          <button type="button" data-project-idx="${idx}" class="view-arch-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-mono font-medium border border-gray-700 bg-[#0b0f17] text-slate-200 hover:border-emerald-500/60 hover:text-emerald-300 transition-all">
+            View Architecture
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </button>
+        </div>
+      </article>
+    `).join('');
+
+    function openModal(proj) {
+      modalCategory.textContent = proj.category;
+      modalTitle.textContent = proj.title;
+      modalSummary.textContent = proj.description;
+      modalSteps.innerHTML = proj.steps.map((step, i) => `
+        <li class="flex items-start gap-3">
+          <span class="flex-shrink-0 w-5 h-5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono text-[11px] flex items-center justify-center mt-0.5">${i + 1}</span>
+          <span class="leading-relaxed">${step}</span>
+        </li>
+      `).join('');
+      modalTags.innerHTML = proj.tags.map(tag => `
+        <span class="text-[11px] font-mono px-2.5 py-1 rounded bg-[#0b0f17] border border-gray-700 text-slate-300">${tag}</span>
+      `).join('');
+
+      archModal.classList.remove('opacity-0', 'invisible');
+      archModal.setAttribute('aria-hidden', 'false');
+      setTimeout(() => {
+        modalPanel.classList.remove('scale-95', 'opacity-0');
+        modalPanel.classList.add('scale-100', 'opacity-100');
+      }, 10);
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal() {
+      modalPanel.classList.remove('scale-100', 'opacity-100');
+      modalPanel.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        archModal.classList.add('opacity-0', 'invisible');
+        archModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('overflow-hidden');
+      }, 180);
+    }
+
+    document.querySelectorAll('.view-arch-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const proj = projects[Number(btn.dataset.projectIdx)];
+        if (proj) openModal(proj);
+      });
+    });
+
+    closeModalBtn.addEventListener('click', closeModal);
+    closeModalFooterBtn.addEventListener('click', closeModal);
+    archModal.addEventListener('click', (e) => {
+      if (e.target === archModal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !archModal.classList.contains('invisible')) closeModal();
+    });
+  </script>
+</body>
+</html>
